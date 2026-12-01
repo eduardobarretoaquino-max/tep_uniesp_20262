@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME    = "Antonio Eduardo Brreto De Aquno Lima"    # preencha com seu nome completo
+MATRICULA = "2026211510476"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -19,11 +19,21 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # em Python. Dê um exemplo de situação em que usaria cada um e mostre um
 # pequeno trecho de código criando e acessando um elemento de cada estrutura.
 # ---------------------------------------------------------------------------
+#Em Python, uma lista é usada para armazenar vários elementos em uma sequência, onde cada elemento pode ser acessado pela sua posição (índice). Já o dicionário armazena informações em pares de chave e valor, permitindo acessar cada informação pelo nome da chave.
 
-resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
-"""
+#lista
+alunos = ["João", "Maria", "Pedro"]
 
+print(alunos[0])  # Mostra João
+
+#dicionario
+aluno = {
+    "nome": "João",
+    "idade": 20,
+    "curso": "Informática"
+}
+
+print(aluno["nome"])  # Mostra João
 
 # ---------------------------------------------------------------------------
 # PROBLEMA 1
@@ -53,8 +63,18 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
+
+    for aluno in alunos:
+        notas = aluno["notas"]
+
+        if notas:
+            media = sum(notas) / len(notas)
+
+            if media >= media_minima:
+                aprovados.append(aluno["nome"])
+
+    return sorted(aprovados)
 
 
 # ---------------------------------------------------------------------------
